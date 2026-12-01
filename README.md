@@ -1,9 +1,10 @@
 # retour.senzu.live
 
 Pages neutres vers lesquelles Stripe renvoie le navigateur après une
-configuration de compte de paiement (onboarding) ou un paiement. Elles disent
-seulement de revenir dans l'app : c'est l'app qui relit l'état réel
-(`supabase/proposed/BACKEND_TODO.md`, points 65 et 69).
+configuration de compte de paiement (onboarding) ou un paiement, et Supabase
+après le lien de confirmation d'inscription. Elles disent seulement de revenir
+dans l'app : c'est l'app qui relit l'état réel
+(`supabase/proposed/BACKEND_TODO.md`, points 65, 69 et 70).
 
 Pages statiques, en français puis en anglais, sans script, sans ressource
 externe, non indexées (`noindex` et `robots.txt`).
@@ -12,14 +13,18 @@ externe, non indexées (`noindex` et `robots.txt`).
 |---|---|---|
 | `/onboarding/retour/` | `connect-onboard`, `return_url` | le coach quitte ou termine la configuration chez Stripe |
 | `/onboarding/expire/` | `connect-onboard`, `refresh_url` | le lien de configuration a expiré ou a déjà servi |
-| `/paiement/retour/` | `create-checkout-session` (point 65, pas encore branché) | retour de Stripe Checkout après un paiement |
-| `/paiement/abandon/` | `create-checkout-session` (point 65, pas encore branché) | retour de Stripe Checkout sans payer |
+| `/paiement/retour/` | `create-checkout-session`, `success_url` (point 65, lot 52) | retour de Stripe Checkout après un paiement |
+| `/paiement/abandon/` | `create-checkout-session`, `cancel_url` (point 65, lot 52) | retour de Stripe Checkout sans payer |
+| `/compte/confirme/` | nouvelle app, `emailRedirectTo` de l'inscription (`lib/core/config/auth_redirects.dart`, point 70, lot 53) | clic sur le lien de l'e-mail de confirmation d'inscription |
 | `/` et page 404 | tout le reste | adresse inconnue |
 
 Les adresses se terminent par `/` : chaque page est un `index.html` dans son
 dossier. Si une adresse change ici, elle doit changer aussi dans la liste fixe
-de l'edge function (`RETURN_URLS` dans
-`supabase/functions/connect-onboard/index.ts`).
+de l'edge function qui l'utilise (`RETURN_URLS` dans
+`supabase/functions/connect-onboard/index.ts` et dans
+`supabase/functions/create-checkout-session/index.ts`), ou dans
+`lib/core/config/auth_redirects.dart` et dans les « Redirect URLs » de
+Supabase pour `/compte/confirme/`.
 
 `senzu.live` lui-même n'est pas touché : il sert encore l'app web FlutterFlow.
 
@@ -32,7 +37,7 @@ séparé.
 2. Copier **le contenu** de ce dossier à la racine de ce dépôt, fichiers
    cachés compris (`.nojekyll`), puis pousser sur `main` :
    `index.html`, `404.html`, `robots.txt`, `CNAME`, `.nojekyll`, et les
-   dossiers `onboarding/` et `paiement/`. Ce `README.md` peut suivre.
+   dossiers `onboarding/`, `paiement/` et `compte/`. Ce `README.md` peut suivre.
 3. Dans le dépôt : **Settings › Pages**. Source : « Deploy from a branch »,
    branche `main`, dossier `/ (root)`.
 4. Toujours dans **Settings › Pages**, « Custom domain » : `retour.senzu.live`
@@ -63,13 +68,14 @@ générique `*` posé par défaut par Porkbun), le supprimer ou le remplacer : u
 
 ## Vérifier
 
-Ouvrir sur un téléphone, en `https`, les cinq adresses :
+Ouvrir sur un téléphone, en `https`, les six adresses :
 
 - `https://retour.senzu.live/`
 - `https://retour.senzu.live/onboarding/retour/`
 - `https://retour.senzu.live/onboarding/expire/`
 - `https://retour.senzu.live/paiement/retour/`
 - `https://retour.senzu.live/paiement/abandon/`
+- `https://retour.senzu.live/compte/confirme/`
 - et une adresse inventée, qui doit afficher la page 404.
 
 Chacune doit s'afficher avec le cadenas, en français puis en anglais.
@@ -78,5 +84,5 @@ nouvelle app vers ces adresses.
 
 ## Modifier un texte
 
-Les six pages sont écrites à la main, sans générateur : modifier le fichier
+Les sept pages sont écrites à la main, sans générateur : modifier le fichier
 `index.html` concerné (les deux langues), puis pousser.
