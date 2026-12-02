@@ -164,6 +164,7 @@
       </table>
       </div>
       <p>Senzu ne collecte pas ta position GPS : la proximité est calculée de centre de ville à centre de ville, à partir de la ville de ton profil. Ton adresse n'est jamais demandée ni affichée.</p>
+      <p>La carte des activités place chaque activité au centre de sa ville, jamais au point de rendez-vous. Pour dessiner le fond de carte, ton téléphone demande à OpenFreeMap les images de la zone affichée : ce service reçoit l'adresse IP de ton téléphone et la zone regardée, mais ni ton identité ni ton compte.</p>
       <p>Les numéros de carte bancaire sont saisis chez Stripe et ne passent jamais par Senzu.</p>
       <p>Coachs et clubs : pour recevoir des paiements, un compte est ouvert à ton nom chez Stripe. Stripe collecte lui-même ton identité et ton compte bancaire. Senzu lui transmet ton pays et l'identifiant de ton compte Senzu, et ne garde que l'identifiant de ton compte Stripe, son pays et les indicateurs qui disent si les paiements et les versements sont activés.</p>
       <h2>Qui reçoit tes données</h2>
@@ -201,6 +202,11 @@
       <td>Apple</td>
       <td>Acheminement des notifications iOS</td>
       <td>États-Unis et UE</td>
+      </tr>
+      <tr>
+      <td>Hyperknot Software Kft. (OpenFreeMap)</td>
+      <td>Fond de la carte des activités : reçoit l'adresse IP de ton appareil et la zone de carte affichée, conservées 7 jours, jusqu'à 30 jours en cas d'incident de sécurité</td>
+      <td>Hongrie (UE)</td>
       </tr>
       </tbody>
       </table>
