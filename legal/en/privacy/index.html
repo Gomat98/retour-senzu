@@ -92,12 +92,12 @@
       <td>Contract</td>
       </tr>
       <tr>
-      <td>Name, photo, bio, city, sports, role</td>
+      <td>Name, photo, short bio (profile), description (page of a coach or club), city, sports, role</td>
       <td>Display your profile, show you nearby accounts and activities</td>
       <td>Contract</td>
       </tr>
       <tr>
-      <td>Photos, videos and their thumbnail, captions, comments, likes</td>
+      <td>Photos and videos (feed and Reps) and their thumbnail, captions, comments, likes</td>
       <td>Post and interact</td>
       <td>Contract</td>
       </tr>
@@ -124,6 +124,16 @@
       <tr>
       <td>Meeting point of an activity</td>
       <td>Meet the participants</td>
+      <td>Contract</td>
+      </tr>
+      <tr>
+      <td>Time slots of coaches and clubs: date, time, price, places, description</td>
+      <td>Offer and book sessions</td>
+      <td>Contract</td>
+      </tr>
+      <tr>
+      <td>Reviews: rating, title, comment, dates, coach or club concerned</td>
+      <td>Help choose a coach or club; check that the author attended a session with them</td>
       <td>Contract</td>
       </tr>
       <tr>
@@ -171,7 +181,7 @@
       </div>
       <p>Senzu does not collect your GPS location: proximity is calculated from city centre to city centre, based on the city in your profile. Your address is never requested or displayed.</p>
       <p>Before a post or a story is sent, your phone compresses the photo or video and removes its metadata, including the place where it was taken: this metadata never leaves your device.</p>
-      <p>The activity map places each activity at the centre of its city, never at the meeting point. To draw the base map, your phone requests the images of the displayed area from OpenFreeMap: this service receives your phone's IP address and the area you are viewing, but neither your identity nor your account.</p>
+      <p>The activity map places each activity at the centre of its city, never at the meeting point. Coaches and clubs also appear on it, grouped by city: one bubble at the centre of the city already shown on their profile, never at an address. To draw the base map, your phone requests the images of the displayed area from OpenFreeMap: this service receives your phone's IP address and the area you are viewing, but neither your identity nor your account.</p>
       <p>Card numbers are entered at Stripe and never pass through Senzu.</p>
       <p>Coaches and clubs: to receive payments, an account is opened in your name at Stripe. Stripe itself collects your identity and your bank account details. Senzu sends Stripe your country and the identifier of your Senzu account, and keeps only the identifier of your Stripe account, its country and the indicators showing whether payments and payouts are enabled.</p>
       <h2>Who receives your data</h2>
@@ -222,6 +232,8 @@
       <p>Other users see what you post and your public profile. Your messages are visible only to the members of the conversation. Your saved posts are visible only to you.</p>
       <p>An activity and its list of participants are visible to signed-in members, except blocked accounts. The meeting point is visible only to the creator of the activity and its participants.</p>
       <p>A story is visible to signed-in users for 24 hours, except to accounts you have blocked or that have blocked you. When you view a story, its author sees that you viewed it.</p>
+      <p>The description of a time slot is visible to signed-in users who view the coach's or club's time slots.</p>
+      <p>A review is visible to signed-in users, with its author's name and photo, except between blocked accounts. A hidden review is visible only to its author and to Senzu's administration.</p>
       <p>Your diploma is visible only to you and to Senzu's administration, which verifies it. Reports, their evidence and the moderation log are accessible only to Senzu's administration.</p>
       <h2>Retention periods</h2>
       <div class="table">
@@ -244,6 +256,10 @@
       <tr>
       <td>Meeting point</td>
       <td>Until the activity is deleted</td>
+      </tr>
+      <tr>
+      <td>Reviews</td>
+      <td>Until their author deletes them; if you delete your account, they remain published, linked to an anonymous profile (without name or photo)</td>
       </tr>
       <tr>
       <td>Diploma</td>
@@ -290,7 +306,7 @@
       <h2>Cookies and trackers</h2>
       <p>The app uses no advertising cookies and no third-party audience measurement trackers.</p>
       <h2>Changes</h2>
-      <p>In the event of a significant change, you will be notified in the app. Last updated: 1 December 2026.</p>
+      <p>In the event of a significant change, you will be notified in the app. Last updated: 9 December 2026.</p>
     </main>
     <footer>
       <nav aria-label="Other legal texts">
